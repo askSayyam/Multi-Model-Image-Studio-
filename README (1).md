@@ -8,6 +8,15 @@ A lightweight web application for generating images from text prompts, built wit
 
 
 
+https://github.com/user-attachments/assets/086d6176-5a8d-4c5f-8d69-572de9c862ce
+
+
+
+
+
+
+
+
 ## Overview
 
 This app lets a user type a text prompt into a form and instantly generates an image based on it, displaying the result directly on the page. It's built to be simple to run, easy to extend, and free to operate — no paid API keys or billing setup required.
