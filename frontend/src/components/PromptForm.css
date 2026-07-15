@@ -1,0 +1,207 @@
+/* ─── Section ─── */
+.prompt-section {
+  margin-bottom: 32px;
+  animation: fadeInUp 0.75s var(--ease-out) 0.15s both;
+}
+
+/* ─── Glass Card ─── */
+.prompt-glass {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1.5px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: 0 8px 32px var(--glass-shadow);
+  transition: border-color var(--duration) var(--ease-out),
+    box-shadow var(--duration) var(--ease-out);
+  overflow: hidden;
+}
+
+.prompt-glass:focus-within {
+  border-color: rgba(59, 130, 246, 0.35);
+  box-shadow: 0 8px 32px var(--glass-shadow),
+    0 0 0 4px var(--accent-light);
+}
+
+.prompt-glass--loading {
+  border-color: rgba(59, 130, 246, 0.25);
+}
+
+/* ─── Form Layout ─── */
+.prompt-form {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+
+/* ─── Input ─── */
+.input-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 16px;
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  transition: color var(--duration) var(--ease-out);
+}
+
+.input-wrapper:focus-within .input-icon {
+  color: var(--accent);
+}
+
+.prompt-input {
+  width: 100%;
+  padding: 16px 18px 16px 50px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text-primary);
+  background: var(--input-bg);
+  border: 1.5px solid var(--input-border);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: all var(--duration) var(--ease-out);
+}
+
+.prompt-input:focus {
+  background: var(--input-focus-bg);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-light);
+}
+
+.prompt-input::placeholder {
+  color: var(--text-tertiary);
+  font-style: italic;
+}
+
+.prompt-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ─── Generate Button ─── */
+.generate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 16px 30px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-on-accent);
+  background: linear-gradient(135deg, var(--accent) 0%, #6366f1 100%);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px var(--accent-glow);
+  transition: all var(--duration) var(--ease-out);
+}
+
+.generate-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.45);
+  filter: brightness(1.08);
+}
+
+.generate-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px var(--accent-glow);
+}
+
+.generate-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.generate-btn--loading {
+  opacity: 0.88 !important;
+  cursor: wait;
+}
+
+/* ─── Spinner ─── */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ─── Loading Progress Bar ─── */
+.loading-bar-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(59, 130, 246, 0.08);
+  overflow: hidden;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.loading-bar {
+  height: 100%;
+  width: 40%;
+  background: linear-gradient(90deg, var(--accent), #8b5cf6, var(--accent));
+  border-radius: 3px;
+  animation: loadingSlide 1.5s ease-in-out infinite;
+}
+
+@keyframes loadingSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+/* ─── Entrance Animation ─── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Mobile ─── */
+@media (max-width: 640px) {
+  .prompt-glass {
+    padding: 16px;
+  }
+
+  .prompt-form {
+    flex-direction: column;
+  }
+
+  .generate-btn {
+    padding: 15px 24px;
+    justify-content: center;
+  }
+
+  .prompt-input {
+    font-size: 0.95rem;
+  }
+}

@@ -1,0 +1,34 @@
+# Environment variables (contains your API keys/secrets)
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environment
+venv/
+env/
+ENV/
+
+# Flask
+instance/
+.flaskenv
+
+# Generated images (runtime output, not source)
+generated_images/
+generated_image.png
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
